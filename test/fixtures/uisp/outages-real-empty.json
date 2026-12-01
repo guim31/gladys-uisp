@@ -1,0 +1,5 @@
+{
+  "items": [],
+  "pagination": { "total": 0, "count": 100, "page": 0, "pages": 0 },
+  "aggregation": { "allCount": 0, "outageCount": 0, "unreachableCount": 0 }
+}

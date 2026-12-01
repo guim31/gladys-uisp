@@ -1,0 +1,49 @@
+[
+  {
+    "id": "5a1e0000-0000-4000-8000-000000000001",
+    "identification": {
+      "id": "5a1e0000-0000-4000-8000-000000000001",
+      "status": "inactive",
+      "name": "My First Site",
+      "parent": null,
+      "type": "site",
+      "suspended": false,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "description": {
+      "address": null,
+      "note": null,
+      "contact": {
+        "name": null,
+        "phone": null,
+        "email": null
+      },
+      "location": null,
+      "height": null,
+      "elevation": null,
+      "endpoints": [],
+      "deviceCount": 0,
+      "deviceOutageCount": 0,
+      "deviceListStatus": "inactive",
+      "ucrmId": null,
+      "regulatoryDomain": "FR",
+      "ipAddresses": null,
+      "sla": 1
+    },
+    "lastSpeedReport": null,
+    "notifications": {
+      "type": "system",
+      "users": []
+    },
+    "qos": {
+      "aggregation": null,
+      "downloadBurstSize": null,
+      "downloadSpeed": null,
+      "enabled": false,
+      "propagation": null,
+      "uploadBurstSize": null,
+      "uploadSpeed": null
+    },
+    "isMisconfigured": false
+  }
+]

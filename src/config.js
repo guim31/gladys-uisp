@@ -1,45 +1,81 @@
 // -----------------------------------------------------------------------------
 // Integration configuration.
 //
-// The configuration is filled in by the user in Gladys, from the `config_schema`
-// declared in `gladys-assistant-integration.json`. The SDK fetches it for you
-// (`gladys.getConfig()`) and notifies you of every change through
-// `gladys.onConfigUpdated()`.
-//
-// This module only provides defaults and normalizes the received object, so the
-// rest of the code never has to deal with `undefined`.
+// Filled in by the user in Gladys, from the `config_schema` of
+// `gladys-assistant-integration.json`. This module provides the defaults (they
+// MUST match the manifest `default` values, test/manifest.test.js checks it)
+// and normalizes the received object, so the rest of the code never deals with
+// `undefined` nor with a boolean typed as a string.
 // -----------------------------------------------------------------------------
 
-// Defaults: they MUST stay consistent with the `default` values declared in the
-// `config_schema` of the manifest.
+/** Languages of the feature names and of the texts the container produces. */
+export const LANGUAGES = ['en', 'fr', 'de', 'es'];
+
+/** Refresh intervals offered, in seconds (select values are strings). */
+export const POLL_INTERVALS = ['60', '120', '300', '600'];
+
 export const DEFAULT_CONFIG = {
-  latitude: 48.8566, // Paris
-  longitude: 2.3522,
-  unit: 'celsius', // 'celsius' | 'fahrenheit'
-  // Seconds between two reads of the polled sensors. Gladys polls at most once
-  // a minute: slower intervals are applied by skipping polls (see
-  // createPoller in src/devices/index.js).
-  poll_frequency: 300,
-  // Reserved key (NOT in config_schema): because the manifest declares both
-  // 'local' and 'cloud' in its `transports` field, Gladys shows a standard
-  // "Prefer the local connection" toggle and sends the user's choice here.
-  // Read-only for the integration; defaults to true.
-  GLADYS_PREFER_LOCAL: true,
+  uisp_url: '',
+  api_token: '',
+  sites: '',
+  accept_self_signed: false,
+  poll_interval: '60',
+  allow_reboot: false,
+  language: 'fr',
 };
 
+/** The config keys that hold a secret: never logged, never shown. */
+export const SECRET_KEYS = ['api_token'];
+
+const bool = (value, fallback) =>
+  typeof value === 'boolean'
+    ? value
+    : value === 'true'
+      ? true
+      : value === 'false'
+        ? false
+        : fallback;
+
 /**
- * Merge the user config with the defaults.
- * @param {Record<string, unknown>} raw config returned by the SDK
+ * Merge the user config with the defaults, with the right types.
+ * @param {Record<string, unknown>} [raw] config returned by the SDK
  */
 export function normalizeConfig(raw = {}) {
-  return {
-    ...DEFAULT_CONFIG,
-    ...raw,
-    // Force the types: config may arrive as strings from a form.
-    latitude: Number(raw.latitude ?? DEFAULT_CONFIG.latitude),
-    longitude: Number(raw.longitude ?? DEFAULT_CONFIG.longitude),
-    poll_frequency: Number(raw.poll_frequency ?? DEFAULT_CONFIG.poll_frequency),
-    // The preference is a boolean; anything but an explicit false means true.
-    GLADYS_PREFER_LOCAL: raw.GLADYS_PREFER_LOCAL !== false,
-  };
+  const config = { ...DEFAULT_CONFIG };
+  for (const key of ['uisp_url', 'sites']) {
+    config[key] = typeof raw[key] === 'string' ? raw[key].trim() : DEFAULT_CONFIG[key];
+  }
+  // A token is pasted: spaces around it are a copy accident, never part of it.
+  config.api_token = typeof raw.api_token === 'string' ? raw.api_token.trim() : '';
+  config.poll_interval = POLL_INTERVALS.includes(String(raw.poll_interval))
+    ? String(raw.poll_interval)
+    : DEFAULT_CONFIG.poll_interval;
+  config.language = LANGUAGES.includes(raw.language) ? raw.language : DEFAULT_CONFIG.language;
+  for (const key of ['accept_self_signed', 'allow_reboot']) {
+    config[key] = bool(raw[key], DEFAULT_CONFIG[key]);
+  }
+  return config;
+}
+
+/** Whether the config holds what is needed to connect. */
+export function isConfigured(config) {
+  return Boolean(config.uisp_url && config.api_token);
+}
+
+/** Milliseconds between two reads of UISP. */
+export function pollIntervalMs(config) {
+  return Number(config.poll_interval) * 1000;
+}
+
+/**
+ * The sites to follow, as typed by the user: names or ids, separated by
+ * commas or semicolons, compared without case. Empty: every site.
+ * @param {{ sites: string }} config
+ * @returns {string[]}
+ */
+export function siteFilter(config) {
+  return config.sites
+    .split(/[,;]/)
+    .map((site) => site.trim().toLowerCase())
+    .filter(Boolean);
 }

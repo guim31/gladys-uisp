@@ -30,6 +30,16 @@ Gladys before reporting a problem.
 
 In scope: the code of this repository and the Docker image it publishes.
 
+What the integration handles:
+
+- **The UISP API token**, stored by Gladys in the integration configuration
+  (not in `/data`). It is sent only to the UISP address you configured, in the
+  `x-auth-token` header, and never written to the logs. A read-only token is
+  enough unless restarts are allowed.
+- **Nothing is stored in `/data`**: the state of the devices lives in memory.
+- **Network**: HTTPS (or HTTP if you typed it) requests to your UISP server
+  only. A self-signed certificate is accepted only when you turn the option on.
+
 Out of scope: Gladys Assistant itself (see its
 [security policy](https://github.com/GladysAssistant/Gladys/security/policy)),
-and the third-party services and devices the integration talks to.
+UISP and the devices it manages.

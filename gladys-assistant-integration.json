@@ -1,101 +1,301 @@
 {
   "manifest_version": 1,
   "type": "device",
-  "name": "Demo Devices Template",
+  "name": "UISP",
   "description": {
-    "en": "Starter template showing sensors, a switch, a dimmable light and a smart plug.",
-    "fr": "Template de démarrage : capteurs, interrupteur, lampe variable et prise connectée."
+    "en": "Ubiquiti UISP: every router, switch, airMAX and ONU, online state, outages, restart.",
+    "fr": "Ubiquiti UISP : routeurs, switchs, airMAX et ONU, état en ligne, coupures, redémarrage.",
+    "de": "Ubiquiti UISP: Router, Switches, airMAX und ONUs, Online-Status, Ausfälle, Neustart.",
+    "es": "Ubiquiti UISP: routers, switches, airMAX y ONU, estado en línea, cortes, reinicio."
   },
   "version": "1.0.0",
-  "docker_image": "ghcr.io/gladysassistant/integration-template-js:1.0.0",
+  "docker_image": "ghcr.io/guim31/gladys-uisp:1.0.0",
   "gladys_version": ">=5.1.0",
-  "cover_image": "https://raw.githubusercontent.com/GladysAssistant/integration-template-js/master/cover.png",
-  "categories": ["lighting", "security", "environment"],
-  "transports": ["local", "cloud"],
+  "cover_image": "https://raw.githubusercontent.com/guim31/gladys-uisp/main/cover.png",
+  "categories": ["network"],
+  "transports": ["local"],
   "config_schema": [
     {
-      "key": "intro",
+      "key": "connection_section",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "UISP server",
+        "fr": "Serveur UISP",
+        "de": "UISP-Server",
+        "es": "Servidor UISP"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Self-hosted UISP or UISP Cloud. Create the token in UISP, Settings > Users > API tokens. A read-only token is enough, unless restarts are allowed.",
+        "fr": "UISP auto-hébergé ou UISP Cloud. Créez le jeton dans UISP, Settings > Users > API tokens. Un jeton en lecture seule suffit, sauf si les redémarrages sont autorisés.",
+        "de": "Selbst gehostetes UISP oder UISP Cloud. Lege das Token in UISP unter Settings > Users > API tokens an. Ein Token nur zum Lesen reicht, außer wenn Neustarts erlaubt sind.",
+        "es": "UISP autoalojado o UISP Cloud. Cree el token en UISP, Settings > Users > API tokens. Basta un token de solo lectura, salvo si se permiten los reinicios."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://help.uisp.com/hc/en-us/articles/22591077433879-UISP-API-Usage",
+          "label": {
+            "en": "UISP API documentation",
+            "fr": "Documentation de l'API UISP",
+            "de": "Dokumentation der UISP-API",
+            "es": "Documentación de la API de UISP"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "uisp_url",
+      "type": "string",
+      "label": {
+        "en": "UISP address",
+        "fr": "Adresse de UISP",
+        "de": "UISP-Adresse",
+        "es": "Dirección de UISP"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
+      "description": {
+        "en": "The address you open UISP with, without /nms.",
+        "fr": "L'adresse avec laquelle vous ouvrez UISP, sans /nms.",
+        "de": "Die Adresse, mit der du UISP öffnest, ohne /nms.",
+        "es": "La dirección con la que abre UISP, sin /nms."
+      },
+      "placeholder": {
+        "en": "https://uisp.example.com",
+        "fr": "https://uisp.example.com",
+        "de": "https://uisp.example.com",
+        "es": "https://uisp.example.com"
+      },
+      "required": true
     },
     {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "key": "api_token",
+      "type": "secret",
+      "label": {
+        "en": "API token",
+        "fr": "Jeton d'API",
+        "de": "API-Token",
+        "es": "Token de API"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "required": true
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "sites",
+      "type": "string",
+      "label": {
+        "en": "Followed sites",
+        "fr": "Sites suivis",
+        "de": "Überwachte Standorte",
+        "es": "Sitios supervisados"
+      },
+      "description": {
+        "en": "Site names or ids, separated by commas. Empty: every site.",
+        "fr": "Noms ou identifiants de sites, séparés par des virgules. Vide : tous les sites.",
+        "de": "Namen oder IDs der Standorte, durch Kommas getrennt. Leer: alle Standorte.",
+        "es": "Nombres o identificadores de sitios, separados por comas. Vacío: todos los sitios."
+      },
+      "placeholder": {
+        "en": "Home, Barn",
+        "fr": "Maison, Grange",
+        "de": "Haus, Scheune",
+        "es": "Casa, Granero"
+      },
       "required": false,
-      "default": "celsius",
+      "default": ""
+    },
+    {
+      "key": "accept_self_signed",
+      "type": "boolean",
+      "label": {
+        "en": "Accept a self-signed certificate",
+        "fr": "Accepter un certificat auto-signé",
+        "de": "Selbstsigniertes Zertifikat akzeptieren",
+        "es": "Aceptar un certificado autofirmado"
+      },
+      "description": {
+        "en": "A self-hosted UISP often ships a self-signed certificate: turn this on only for your own server.",
+        "fr": "Un UISP auto-hébergé a souvent un certificat auto-signé : activez ceci seulement pour votre propre serveur.",
+        "de": "Ein selbst gehostetes UISP hat oft ein selbstsigniertes Zertifikat: Schalte das nur für deinen eigenen Server ein.",
+        "es": "Un UISP autoalojado suele tener un certificado autofirmado: active esto solo para su propio servidor."
+      },
+      "required": false,
+      "default": false
+    },
+    {
+      "key": "poll_interval",
+      "type": "select",
+      "label": {
+        "en": "Refresh interval",
+        "fr": "Intervalle de rafraîchissement",
+        "de": "Aktualisierungsintervall",
+        "es": "Intervalo de actualización"
+      },
+      "description": {
+        "en": "One refresh costs UISP three requests, whatever the number of devices.",
+        "fr": "Un rafraîchissement coûte trois requêtes à UISP, quel que soit le nombre d'équipements.",
+        "de": "Eine Aktualisierung kostet UISP drei Anfragen, egal wie viele Geräte.",
+        "es": "Una actualización cuesta tres peticiones a UISP, sea cual sea el número de equipos."
+      },
+      "required": false,
+      "default": "60",
       "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
+        {
+          "value": "60",
+          "label": {
+            "en": "1 minute",
+            "fr": "1 minute",
+            "de": "1 Minute",
+            "es": "1 minuto"
+          }
+        },
+        {
+          "value": "120",
+          "label": {
+            "en": "2 minutes",
+            "fr": "2 minutes",
+            "de": "2 Minuten",
+            "es": "2 minutos"
+          }
+        },
+        {
+          "value": "300",
+          "label": {
+            "en": "5 minutes",
+            "fr": "5 minutes",
+            "de": "5 Minuten",
+            "es": "5 minutos"
+          }
+        },
+        {
+          "value": "600",
+          "label": {
+            "en": "10 minutes",
+            "fr": "10 minutes",
+            "de": "10 Minuten",
+            "es": "10 minutos"
+          }
+        }
       ]
     },
     {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "key": "commands_section",
+      "type": "section",
+      "label": {
+        "en": "Commands",
+        "fr": "Commandes",
+        "de": "Befehle",
+        "es": "Órdenes"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "Off by default: a restart cuts the network behind the device for a few minutes.",
+        "fr": "Désactivées par défaut : un redémarrage coupe le réseau derrière l'équipement pendant quelques minutes.",
+        "de": "Standardmäßig aus: Ein Neustart unterbricht das Netz hinter dem Gerät für ein paar Minuten.",
+        "es": "Desactivadas por defecto: un reinicio corta la red detrás del equipo durante unos minutos."
+      }
+    },
+    {
+      "key": "allow_reboot",
+      "type": "boolean",
+      "label": {
+        "en": "Allow restarts",
+        "fr": "Autoriser les redémarrages",
+        "de": "Neustarts erlauben",
+        "es": "Permitir los reinicios"
+      },
+      "description": {
+        "en": "The token then needs write access.",
+        "fr": "Le jeton doit alors avoir l'accès en écriture.",
+        "de": "Das Token braucht dann Schreibzugriff.",
+        "es": "El token necesita entonces acceso de escritura."
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": false
+    },
+    {
+      "key": "language",
+      "type": "select",
+      "label": {
+        "en": "Language of the feature names",
+        "fr": "Langue des noms de fonctionnalités",
+        "de": "Sprache der Funktionsnamen",
+        "es": "Idioma de los nombres de las funciones"
+      },
+      "description": {
+        "en": "Also used for the messages of the integration. Names are set when a device is added.",
+        "fr": "Sert aussi aux messages de l'intégration. Les noms sont fixés à l'ajout d'un appareil.",
+        "de": "Gilt auch für die Meldungen der Integration. Die Namen werden beim Hinzufügen eines Geräts festgelegt.",
+        "es": "También se usa para los mensajes de la integración. Los nombres se fijan al añadir un dispositivo."
+      },
+      "required": false,
+      "default": "fr",
+      "options": [
+        {
+          "value": "en",
+          "label": {
+            "en": "English",
+            "fr": "Anglais",
+            "de": "Englisch",
+            "es": "Inglés"
+          }
+        },
+        {
+          "value": "fr",
+          "label": {
+            "en": "French",
+            "fr": "Français",
+            "de": "Französisch",
+            "es": "Francés"
+          }
+        },
+        {
+          "value": "de",
+          "label": {
+            "en": "German",
+            "fr": "Allemand",
+            "de": "Deutsch",
+            "es": "Alemán"
+          }
+        },
+        {
+          "value": "es",
+          "label": {
+            "en": "Spanish",
+            "fr": "Espagnol",
+            "de": "Spanisch",
+            "es": "Español"
+          }
+        }
+      ]
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
+      "timeout_seconds": 60
     },
     {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "restart_device",
+      "label": {
+        "en": "Restart a UISP device",
+        "fr": "Redémarrer un équipement UISP",
+        "de": "UISP-Gerät neu starten",
+        "es": "Reiniciar un equipo UISP"
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Équipement",
+            "de": "Gerät",
+            "es": "Equipo"
+          },
           "required": true
         }
       ]
@@ -103,75 +303,217 @@
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "device_offline",
+      "label": {
+        "en": "UISP device offline",
+        "fr": "Équipement UISP hors ligne",
+        "de": "UISP-Gerät offline",
+        "es": "Equipo UISP fuera de línea"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Any device of the followed sites, added to Gladys or not",
+        "fr": "Tout équipement des sites suivis, ajouté à Gladys ou non",
+        "de": "Jedes Gerät der überwachten Standorte, ob in Gladys hinzugefügt oder nicht",
+        "es": "Cualquier equipo de los sitios supervisados, añadido a Gladys o no"
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Device",
+            "fr": "Équipement",
+            "de": "Gerät",
+            "es": "Equipo"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "device_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'équipement",
+            "de": "Gerätename",
+            "es": "Nombre del equipo"
+          }
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
+        },
+        {
+          "key": "site",
+          "type": "string",
+          "label": {
+            "en": "Site",
+            "fr": "Site",
+            "de": "Standort",
+            "es": "Sitio"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        }
+      ]
+    },
+    {
+      "key": "device_back_online",
+      "label": {
+        "en": "UISP device back online",
+        "fr": "Équipement UISP de retour en ligne",
+        "de": "UISP-Gerät wieder online",
+        "es": "Equipo UISP de nuevo en línea"
+      },
+      "description": {
+        "en": "After an outage, with how long it lasted",
+        "fr": "Après une coupure, avec sa durée",
+        "de": "Nach einem Ausfall, mit seiner Dauer",
+        "es": "Tras un corte, con su duración"
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Device",
+            "fr": "Équipement",
+            "de": "Gerät",
+            "es": "Equipo"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "device_name",
+          "type": "string",
+          "label": {
+            "en": "Device name",
+            "fr": "Nom de l'équipement",
+            "de": "Gerätename",
+            "es": "Nombre del equipo"
+          }
+        },
+        {
+          "key": "model",
+          "type": "string",
+          "label": {
+            "en": "Model",
+            "fr": "Modèle",
+            "de": "Modell",
+            "es": "Modelo"
+          }
+        },
+        {
+          "key": "site",
+          "type": "string",
+          "label": {
+            "en": "Site",
+            "fr": "Site",
+            "de": "Standort",
+            "es": "Sitio"
+          }
+        },
+        {
+          "key": "mac",
+          "type": "string",
+          "label": {
+            "en": "MAC address",
+            "fr": "Adresse MAC",
+            "de": "MAC-Adresse",
+            "es": "Dirección MAC"
+          }
+        },
+        {
+          "key": "offline_minutes",
+          "type": "number",
+          "label": {
+            "en": "Minutes offline",
+            "fr": "Minutes hors ligne",
+            "de": "Minuten offline",
+            "es": "Minutos fuera de línea"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "restart_device",
+      "label": {
+        "en": "Restart a UISP device",
+        "fr": "Redémarrer un équipement UISP",
+        "de": "UISP-Gerät neu starten",
+        "es": "Reiniciar un equipo UISP"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Needs \"Allow restarts\" in the configuration",
+        "fr": "Demande « Autoriser les redémarrages » dans la configuration",
+        "de": "Braucht „Neustarts erlauben“ in der Konfiguration",
+        "es": "Requiere «Permitir los reinicios» en la configuración"
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Device",
+            "fr": "Équipement",
+            "de": "Gerät",
+            "es": "Equipo"
+          },
           "required": true
-        }
-      ],
-      "outputs": [
-        {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "network",
+      "label": {
+        "en": "UISP network",
+        "fr": "Réseau UISP",
+        "de": "UISP-Netzwerk",
+        "es": "Red UISP"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Devices online and offline, outages in progress",
+        "fr": "Équipements en ligne et hors ligne, coupures en cours",
+        "de": "Geräte online und offline, laufende Ausfälle",
+        "es": "Equipos en línea y fuera de línea, cortes en curso"
+      },
+      "icon": "wifi",
+      "settings": [
+        {
+          "key": "show_offline_list",
+          "type": "boolean",
+          "label": {
+            "en": "Show the offline devices",
+            "fr": "Afficher les équipements hors ligne",
+            "de": "Offline-Geräte anzeigen",
+            "es": "Mostrar los equipos fuera de línea"
+          },
+          "default": true
+        }
+      ]
     }
   ]
 }
