@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-01
+
 ### Added
 
 - One Gladys device per device UISP manages (router, switch, airMAX, airFiber,
@@ -26,3 +28,6 @@ the notes of the version's GitHub Release.
   the devices that are down.
 - Feature names and messages in English, French, German and Spanish; user
   documentation in the four languages.
+
+[Unreleased]: https://github.com/guim31/gladys-uisp/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/guim31/gladys-uisp/releases/tag/v1.0.0
