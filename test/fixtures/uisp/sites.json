@@ -1,0 +1,42 @@
+[
+  {
+    "id": "5a1e0000-0000-4000-8000-000000000001",
+    "identification": {
+      "id": "5a1e0000-0000-4000-8000-000000000001",
+      "status": "active",
+      "name": "Home",
+      "parent": null,
+      "type": "site",
+      "suspended": false,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "description": {
+      "address": null,
+      "note": null,
+      "endpoints": [],
+      "deviceCount": 2,
+      "deviceOutageCount": 0,
+      "regulatoryDomain": "FR"
+    }
+  },
+  {
+    "id": "5a1e0000-0000-4000-8000-000000000002",
+    "identification": {
+      "id": "5a1e0000-0000-4000-8000-000000000002",
+      "status": "disconnected",
+      "name": "Barn",
+      "parent": null,
+      "type": "site",
+      "suspended": false,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "description": {
+      "address": null,
+      "note": null,
+      "endpoints": [],
+      "deviceCount": 2,
+      "deviceOutageCount": 0,
+      "regulatoryDomain": "FR"
+    }
+  }
+]

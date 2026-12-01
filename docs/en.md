@@ -1,61 +1,114 @@
-# Demo Devices Template
+# UISP
 
-This is the user documentation of the integration. Gladys re-hosts this file
-and shows a permanent **Documentation** link to it in the Configuration screen
-(in the user's language, with English as the fallback) — it is when
-configuring that the user needs it most. Keep the short onboarding hints in
-the `section` blocks of the manifest `config_schema`; put the long
-step-by-step (screenshots, troubleshooting…) here.
+Brings your **Ubiquiti UISP** network into Gladys: every router, switch, airMAX or airFiber radio and
+fiber ONU that UISP manages, whether they are online, their health, the outages in progress, and a
+restart command for your scenes.
 
-## What you get
+Not affiliated with Ubiquiti. **Developed without the hardware: feedback welcome** — the integration is
+tested against a real UISP 3.1 server, but one that manages no device: the device figures come from a
+fake server built after the UISP API schemas.
 
-Six demo devices show up after installation: a weather station (real data
-from Open-Meteo), a switch, a dimmable light, a smart plug with power
-metering, a motion sensor and a camera.
+## Overview
+
+- **UISP devices**: one Gladys device per device UISP manages: online, CPU and memory usage, uptime,
+  firmware version, the temperature when UISP reports one, the signal of a radio, and the received and
+  sent throughput of its WAN port (or of its radio interface).
+- **UISP summary**: one device with the devices online and offline and the outages in progress on the
+  followed sites.
+- **Scene triggers**: a UISP device goes offline, a UISP device is back online (with how long it was
+  away).
+- **Command** (off by default): restart a UISP device.
+- **Dashboard widget**: devices online and offline, outages, and the list of the devices that are down.
+
+It works at the **controller** level: every device of every site in one go, with the outages UISP
+records. To talk directly to one airMAX radio without UISP (link state, rates, noise, distance), use the
+**gladys-airos** integration instead; both can live side by side.
+
+## Prerequisites
+
+- A **UISP** server (self-hosted, the Docker install of Ubiquiti or the UISP Console) or **UISP Cloud**,
+  reachable from Gladys.
+- An **API token**: in UISP, open **Settings → Users → API tokens**, create a token and copy it. A
+  read-only token is enough; the restart command needs a token with write access.
 
 ## Configuration
 
-1. Open the **Configuration** tab of the integration.
-2. Set the **latitude** and **longitude** the demo weather station should
-   observe (they default to Paris), and pick your temperature unit.
-   The **refresh interval** sets how often the weather station and the
-   plug's power are read: every 5 minutes by default, every minute at most.
-3. Save: the devices appear in the **Discovery** tab, ready to be added.
+| Field                            | What to enter                                                                                  |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| UISP address                     | The address you open UISP with, e.g. `https://uisp.example.com` (with the port if not 443).    |
+| API token                        | The token created in UISP.                                                                     |
+| Followed sites                   | Site names or ids, separated by commas. Empty: every site. A client site follows its parent.   |
+| Accept a self-signed certificate | A self-hosted UISP often has a self-signed certificate: turn this on only for your own server. |
+| Refresh interval                 | 1 to 10 minutes. One refresh costs UISP three requests, whatever the number of devices.        |
+| Allow restarts                   | Off by default.                                                                                |
+| Language of the feature names    | Set when a device is added to Gladys; also used for the messages.                              |
 
-The **Prefer the local connection** toggle drives the demo plug: it reports
-the channel it actually uses as a badge (local or cloud), with an orange dot
-when it runs degraded (local refused, cloud fallback).
+Then use **Test the connection**: it tells the UISP version, the number of devices followed, offline,
+and the outages in progress — or why it failed.
 
-## Actions
+## Devices
 
-- **Test the weather provider** — performs a live request to Open-Meteo and
-  shows the current temperature and humidity under the button.
-- **Identify a device** — pick one of your devices in the list and it will
-  signal itself (the demo light "blinks" in the logs).
+Open the **Discovery** tab of the integration and add the devices to follow.
 
-## Scenes
+| Feature             | Unit   | Notes                                                        |
+| ------------------- | ------ | ------------------------------------------------------------ |
+| Online              | yes/no | UISP status "active".                                        |
+| CPU usage           | %      |                                                              |
+| Memory usage        | %      |                                                              |
+| Uptime              | hours  |                                                              |
+| Temperature         | °C     | Only when UISP reports one for the device.                   |
+| Signal (dBm)        | dBm    | Radios (airMAX, airFiber...) only.                           |
+| Received throughput | Mbit/s | WAN port of a router; radio interface of a radio in bridge.  |
+| Sent throughput     | Mbit/s | Same interface.                                              |
+| Firmware version    | text   |                                                              |
+| Devices online      | number | Summary device, followed sites only.                         |
+| Devices offline     | number | Summary device; a device waiting for adoption is not listed. |
+| Outages in progress | number | Summary device, as UISP records them.                        |
 
-The integration adds its own cards to the scene editor (Gladys 5.1 or
-later), under the **Integrations** category:
+When a device is offline, only "Online" changes: UISP keeps the last figures of an offline device, they
+are not published as new measures.
 
-- **Motion detected** (trigger) — starts the scene when a demo motion sensor
-  sees something move. Optionally pick the sensor and what moved (person,
-  animal); left empty, any detection matches. The following actions can
-  read what moved with `{{triggerEvent.data.target}}`.
-- **Identify a device** (action) — makes the chosen device signal itself.
-  It returns whether the device could signal itself, so the following
-  actions can depend on it.
+## Widget
 
-## Dashboard
+The **UISP network** widget shows the devices online and offline, the outages in progress, and the list
+of the devices that are down, under the name you gave them in Gladys. A setting hides that list.
 
-Add the **Demo status** widget to a dashboard: it shows the live
-temperature of the weather station and the power of the office plug, the
-connection the plug currently uses (orange when degraded) and the observed
-location. Its **Identify the light** button makes the demo light signal
-itself.
+## Scene triggers
+
+- **UISP device offline**: any device of the followed sites, added to Gladys or not. Variables: device
+  name, model, site, MAC address.
+- **UISP device back online**: same variables, plus the minutes it was offline.
+
+Both can be limited to one device. They fire on a change only: a restart of Gladys, of the integration or
+of UISP never fires them.
+
+## Commands
+
+**Restart a UISP device**, a button of the integration page and a scene action. Off by default: turn on
+"Allow restarts" and give the token write access. A restart cuts the network behind the device for a
+few minutes: restarting the router or the radio Gladys reaches UISP through cuts Gladys off too.
+
+## Scene examples
+
+- When a UISP device goes offline, send a message: "{{device_name}} ({{site}}) is offline".
+- When the "Outages in progress" of the summary goes above 0, notify the household.
+- Every Monday at 4 am, restart a radio known to need it.
 
 ## Troubleshooting
 
-The integration logs everything it does: check the integration logs from the
-Gladys UI (or `docker logs` on the host) with `LOG_LEVEL=debug` for the full
-detail.
+| Message                     | What to do                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------- |
+| API token refused           | Check the token; create a new one if it was deleted or expired.                 |
+| Certificate refused         | Turn on "Accept a self-signed certificate", or give UISP a trusted certificate. |
+| Does not answer like a UISP | Check the address: the one you open UISP with, without `/nms`.                  |
+| No answer                   | Check the address and the port, and that Gladys can reach the UISP server.      |
+| The token may not do this   | The restart needs a token with write access.                                    |
+| No UISP device on the sites | Check the followed sites: names or ids as UISP shows them, separated by commas. |
+
+## Limits
+
+- **Developed without the hardware**: tested against a real UISP 3.1.73 without devices, and a fake
+  server for the device figures. Feedback welcome on the forum.
+- The throughput is the one of a single interface (WAN, else radio): a switch has none.
+- UISP Cloud should work like a self-hosted UISP (same API), not tested.
+- The data comes from UISP: a device UISP sees late is late in Gladys too.

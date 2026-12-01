@@ -1,0 +1,60 @@
+{
+  "items": [
+    {
+      "id": "0a7a0000-0000-4000-8000-000000000001",
+      "startTimestamp": "2026-11-02T07:40:00.000Z",
+      "endTimestamp": null,
+      "type": "outage",
+      "aggregatedTime": 1200000,
+      "inProgress": true,
+      "site": {
+        "id": "5a1e0000-0000-4000-8000-000000000002",
+        "status": "disconnected",
+        "name": "Barn",
+        "type": "site",
+        "parent": null
+      },
+      "device": {
+        "id": "0b2c1a52-0000-4000-8000-000000000004",
+        "firmwareVersion": "v2.6.2",
+        "model": "AF60-LR",
+        "modelName": "airFiber 60 LR",
+        "name": "Backhaul",
+        "displayName": "Backhaul",
+        "mac": "fc:ec:da:00:00:04",
+        "type": "airFiber",
+        "category": "wireless",
+        "role": "ptp",
+        "site": {
+          "id": "5a1e0000-0000-4000-8000-000000000002",
+          "status": "disconnected",
+          "name": "Barn",
+          "type": "site",
+          "parent": null
+        },
+        "authorized": true,
+        "serialNumber": null,
+        "platformId": "AF60-LR",
+        "platformName": "AF60-LR",
+        "ip": "192.0.2.14",
+        "connectedSubscribersCount": 0
+      },
+      "deviceMetadata": {
+        "alias": null
+      },
+      "affectedDevices": 1,
+      "affectedSubscribersCount": 0
+    }
+  ],
+  "pagination": {
+    "total": 1,
+    "count": 100,
+    "page": 1,
+    "pages": 1
+  },
+  "aggregation": {
+    "allCount": 1,
+    "outageCount": 1,
+    "unreachableCount": 0
+  }
+}

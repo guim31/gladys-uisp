@@ -1,0 +1,805 @@
+[
+  {
+    "identification": {
+      "id": "0b2c1a52-0000-4000-8000-000000000001",
+      "authorized": true,
+      "category": "wired",
+      "displayName": "Gateway",
+      "firmwareVersion": "v2.2.5",
+      "hostname": "Gateway",
+      "ip": null,
+      "mac": "fc:ec:da:00:00:01",
+      "model": "UISP-R-Pro",
+      "modelName": "UISP Router Pro",
+      "name": "Gateway",
+      "platformId": "UISP-R-Pro",
+      "platformName": "UISP-R-Pro",
+      "role": "router",
+      "serialNumber": null,
+      "site": {
+        "id": "5a1e0000-0000-4000-8000-000000000001",
+        "name": "Home",
+        "status": "active",
+        "type": "site",
+        "parent": null
+      },
+      "started": "2026-10-20T08:00:00.000Z",
+      "status": "active",
+      "type": "uispRouter",
+      "wanInterfaceId": "eth0",
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "overview": {
+      "status": "active",
+      "canUpgrade": false,
+      "isLocateRunning": false,
+      "cpu": 12,
+      "ram": 41,
+      "signal": null,
+      "uptime": 1296000,
+      "temperature": 48.5,
+      "lastSeen": "2026-11-02T08:00:00.000Z",
+      "outageScore": 0,
+      "downlinkCapacity": null,
+      "uplinkCapacity": null,
+      "stationsCount": null,
+      "wirelessMode": null
+    },
+    "firmware": {
+      "current": "v2.2.5",
+      "latest": "v2.2.5",
+      "compatible": true,
+      "semver": {
+        "current": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        },
+        "latest": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        }
+      }
+    },
+    "ipAddress": null,
+    "enabled": true,
+    "meta": {
+      "alias": null,
+      "note": null,
+      "failedMessageDecryption": false,
+      "maintenance": false,
+      "restartTimestamp": null
+    },
+    "interfaces": [
+      {
+        "identification": {
+          "name": "eth0",
+          "displayName": "eth0",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 48000000,
+          "txbytes": 98765432,
+          "txrate": 6000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "eth1",
+          "displayName": "eth1",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 5000000,
+          "txbytes": 98765432,
+          "txrate": 40000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "br0",
+          "displayName": "br0",
+          "type": "br",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 1,
+          "txbytes": 98765432,
+          "txrate": 1,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "switch0",
+          "displayName": "switch0",
+          "type": "switch",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 9,
+          "txbytes": 98765432,
+          "txrate": 9,
+          "poePower": 0
+        }
+      }
+    ]
+  },
+  {
+    "identification": {
+      "id": "0b2c1a52-0000-4000-8000-000000000002",
+      "authorized": true,
+      "category": "wired",
+      "displayName": "Core switch",
+      "firmwareVersion": "v2.2.5",
+      "hostname": "Core switch",
+      "ip": null,
+      "mac": "fc:ec:da:00:00:02",
+      "model": "UISP-S-Lite-8-PoE",
+      "modelName": "UISP Switch Lite",
+      "name": "Core switch",
+      "platformId": "UISP-S-Lite-8-PoE",
+      "platformName": "UISP-S-Lite-8-PoE",
+      "role": "switch",
+      "serialNumber": null,
+      "site": {
+        "id": "5a1e0000-0000-4000-8000-000000000001",
+        "name": "Home",
+        "status": "active",
+        "type": "site",
+        "parent": null
+      },
+      "started": "2026-10-20T08:00:00.000Z",
+      "status": "active",
+      "type": "uispSwitch",
+      "wanInterfaceId": null,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "overview": {
+      "status": "active",
+      "canUpgrade": false,
+      "isLocateRunning": false,
+      "cpu": 5,
+      "ram": 33,
+      "signal": null,
+      "uptime": 864000,
+      "temperature": 39,
+      "lastSeen": "2026-11-02T08:00:00.000Z",
+      "outageScore": 0,
+      "downlinkCapacity": null,
+      "uplinkCapacity": null,
+      "stationsCount": null,
+      "wirelessMode": null
+    },
+    "firmware": {
+      "current": "v2.2.5",
+      "latest": "v2.2.5",
+      "compatible": true,
+      "semver": {
+        "current": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        },
+        "latest": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        }
+      }
+    },
+    "ipAddress": null,
+    "enabled": true,
+    "meta": {
+      "alias": null,
+      "note": null,
+      "failedMessageDecryption": false,
+      "maintenance": false,
+      "restartTimestamp": null
+    },
+    "interfaces": [
+      {
+        "identification": {
+          "name": "eth1",
+          "displayName": "eth1",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 1000000,
+          "txbytes": 98765432,
+          "txrate": 2000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "eth2",
+          "displayName": "eth2",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 2000000,
+          "txbytes": 98765432,
+          "txrate": 4000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "eth3",
+          "displayName": "eth3",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 3000000,
+          "txbytes": 98765432,
+          "txrate": 6000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "eth4",
+          "displayName": "eth4",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 4000000,
+          "txbytes": 98765432,
+          "txrate": 8000000,
+          "poePower": 0
+        }
+      }
+    ]
+  },
+  {
+    "identification": {
+      "id": "0b2c1a52-0000-4000-8000-000000000003",
+      "authorized": true,
+      "category": "wireless",
+      "displayName": "Barn link",
+      "firmwareVersion": "v8.7.18",
+      "hostname": "Barn link",
+      "ip": null,
+      "mac": "fc:ec:da:00:00:03",
+      "model": "LBE-5AC-Gen2",
+      "modelName": "LiteBeam 5AC Gen2",
+      "name": "Barn link",
+      "platformId": "LBE-5AC-Gen2",
+      "platformName": "LBE-5AC-Gen2",
+      "role": "station",
+      "serialNumber": null,
+      "site": {
+        "id": "5a1e0000-0000-4000-8000-000000000002",
+        "name": "Barn",
+        "status": "disconnected",
+        "type": "site",
+        "parent": null
+      },
+      "started": "2026-10-20T08:00:00.000Z",
+      "status": "active",
+      "type": "airMax",
+      "wanInterfaceId": null,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "overview": {
+      "status": "active",
+      "canUpgrade": false,
+      "isLocateRunning": false,
+      "cpu": 22,
+      "ram": 57,
+      "signal": -58,
+      "uptime": 432000,
+      "temperature": null,
+      "lastSeen": "2026-11-02T08:00:00.000Z",
+      "outageScore": 0,
+      "downlinkCapacity": 220000000,
+      "uplinkCapacity": 180000000,
+      "stationsCount": null,
+      "wirelessMode": "sta-ptp"
+    },
+    "firmware": {
+      "current": "v8.7.18",
+      "latest": "v8.7.18",
+      "compatible": true,
+      "semver": {
+        "current": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        },
+        "latest": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        }
+      }
+    },
+    "ipAddress": null,
+    "enabled": true,
+    "meta": {
+      "alias": null,
+      "note": null,
+      "failedMessageDecryption": false,
+      "maintenance": false,
+      "restartTimestamp": null
+    },
+    "interfaces": [
+      {
+        "identification": {
+          "name": "eth0",
+          "displayName": "eth0",
+          "type": "eth",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 3000000,
+          "txbytes": 98765432,
+          "txrate": 25000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "ath0",
+          "displayName": "ath0",
+          "type": "wlan",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 25000000,
+          "txbytes": 98765432,
+          "txrate": 3000000,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "br0",
+          "displayName": "br0",
+          "type": "br",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 1,
+          "txbytes": 98765432,
+          "txrate": 1,
+          "poePower": 0
+        }
+      }
+    ]
+  },
+  {
+    "identification": {
+      "id": "0b2c1a52-0000-4000-8000-000000000004",
+      "authorized": true,
+      "category": "wireless",
+      "displayName": "Backhaul",
+      "firmwareVersion": "v2.6.2",
+      "hostname": "Backhaul",
+      "ip": null,
+      "mac": "fc:ec:da:00:00:04",
+      "model": "AF60-LR",
+      "modelName": "airFiber 60 LR",
+      "name": "Backhaul",
+      "platformId": "AF60-LR",
+      "platformName": "AF60-LR",
+      "role": "ptp",
+      "serialNumber": null,
+      "site": {
+        "id": "5a1e0000-0000-4000-8000-000000000002",
+        "name": "Barn",
+        "status": "disconnected",
+        "type": "site",
+        "parent": null
+      },
+      "started": "2026-10-20T08:00:00.000Z",
+      "status": "disconnected",
+      "type": "airFiber",
+      "wanInterfaceId": null,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "overview": {
+      "status": "disconnected",
+      "canUpgrade": false,
+      "isLocateRunning": false,
+      "cpu": null,
+      "ram": null,
+      "signal": null,
+      "uptime": null,
+      "temperature": null,
+      "lastSeen": "2026-11-02T08:00:00.000Z",
+      "outageScore": 0,
+      "downlinkCapacity": null,
+      "uplinkCapacity": null,
+      "stationsCount": null,
+      "wirelessMode": null
+    },
+    "firmware": {
+      "current": "v2.6.2",
+      "latest": "v2.6.2",
+      "compatible": true,
+      "semver": {
+        "current": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        },
+        "latest": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        }
+      }
+    },
+    "ipAddress": null,
+    "enabled": true,
+    "meta": {
+      "alias": null,
+      "note": null,
+      "failedMessageDecryption": false,
+      "maintenance": false,
+      "restartTimestamp": null
+    },
+    "interfaces": [
+      {
+        "identification": {
+          "name": "main",
+          "displayName": "main",
+          "type": "eth",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 0,
+          "txbytes": 98765432,
+          "txrate": 0,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "air0",
+          "displayName": "air0",
+          "type": "wlan",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 0,
+          "txbytes": 98765432,
+          "txrate": 0,
+          "poePower": 0
+        }
+      }
+    ]
+  },
+  {
+    "identification": {
+      "id": "0b2c1a52-0000-4000-8000-000000000005",
+      "authorized": true,
+      "category": "optical",
+      "displayName": "Fiber ONU",
+      "firmwareVersion": "v4.6.0",
+      "hostname": "Fiber ONU",
+      "ip": null,
+      "mac": "fc:ec:da:00:00:05",
+      "model": "UF-Nano",
+      "modelName": "UFiber Nano G",
+      "name": "Fiber ONU",
+      "platformId": "UF-Nano",
+      "platformName": "UF-Nano",
+      "role": "gpon",
+      "serialNumber": null,
+      "site": {
+        "id": "5a1e0000-0000-4000-8000-000000000001",
+        "name": "Home",
+        "status": "active",
+        "type": "site",
+        "parent": null
+      },
+      "started": "2026-10-20T08:00:00.000Z",
+      "status": "active",
+      "type": "onu",
+      "wanInterfaceId": null,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "overview": {
+      "status": "active",
+      "canUpgrade": false,
+      "isLocateRunning": false,
+      "cpu": 3,
+      "ram": 61,
+      "signal": null,
+      "uptime": 2592000,
+      "temperature": 52,
+      "lastSeen": "2026-11-02T08:00:00.000Z",
+      "outageScore": 0,
+      "downlinkCapacity": null,
+      "uplinkCapacity": null,
+      "stationsCount": null,
+      "wirelessMode": null
+    },
+    "firmware": {
+      "current": "v4.6.0",
+      "latest": "v4.6.0",
+      "compatible": true,
+      "semver": {
+        "current": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        },
+        "latest": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        }
+      }
+    },
+    "ipAddress": null,
+    "enabled": true,
+    "meta": {
+      "alias": null,
+      "note": null,
+      "failedMessageDecryption": false,
+      "maintenance": false,
+      "restartTimestamp": null
+    },
+    "interfaces": [
+      {
+        "identification": {
+          "name": "sfp",
+          "displayName": "sfp",
+          "type": "sfp",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 0,
+          "txbytes": 98765432,
+          "txrate": 0,
+          "poePower": 0
+        }
+      },
+      {
+        "identification": {
+          "name": "port1",
+          "displayName": "port1",
+          "type": "port",
+          "description": null,
+          "mac": null,
+          "position": null
+        },
+        "status": {
+          "enabled": true,
+          "status": "active",
+          "speed": "1000-full"
+        },
+        "statistics": {
+          "dropped": 0,
+          "errors": 0,
+          "rxbytes": 123456789,
+          "rxrate": 1000,
+          "txbytes": 98765432,
+          "txrate": 2000,
+          "poePower": 0
+        }
+      }
+    ]
+  },
+  {
+    "identification": {
+      "id": "0b2c1a52-0000-4000-8000-000000000006",
+      "authorized": false,
+      "category": "wireless",
+      "displayName": "New radio",
+      "firmwareVersion": "v2.0.9-hotfix.7",
+      "hostname": "New radio",
+      "ip": null,
+      "mac": "fc:ec:da:00:00:06",
+      "model": "NBE-5AC-Gen2",
+      "modelName": "NanoBeam 5AC Gen2",
+      "name": "New radio",
+      "platformId": "NBE-5AC-Gen2",
+      "platformName": "NBE-5AC-Gen2",
+      "role": "station",
+      "serialNumber": null,
+      "site": null,
+      "started": "2026-10-20T08:00:00.000Z",
+      "status": "unauthorized",
+      "type": "airMax",
+      "wanInterfaceId": null,
+      "updated": "2026-11-02T08:00:00.000Z"
+    },
+    "overview": {
+      "status": "unauthorized",
+      "canUpgrade": false,
+      "isLocateRunning": false,
+      "cpu": null,
+      "ram": null,
+      "signal": null,
+      "uptime": null,
+      "temperature": null,
+      "lastSeen": "2026-11-02T08:00:00.000Z",
+      "outageScore": 0,
+      "downlinkCapacity": null,
+      "uplinkCapacity": null,
+      "stationsCount": null,
+      "wirelessMode": null
+    },
+    "firmware": {
+      "current": "v2.0.9-hotfix.7",
+      "latest": "v2.0.9-hotfix.7",
+      "compatible": true,
+      "semver": {
+        "current": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        },
+        "latest": {
+          "major": 2,
+          "minor": 0,
+          "patch": 9
+        }
+      }
+    },
+    "ipAddress": null,
+    "enabled": true,
+    "meta": {
+      "alias": null,
+      "note": null,
+      "failedMessageDecryption": false,
+      "maintenance": false,
+      "restartTimestamp": null
+    },
+    "interfaces": []
+  }
+]

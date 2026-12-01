@@ -32,16 +32,20 @@ pushing.
 
 ```
 index.js                          SDK wiring only: handlers registered before connect()
-src/devices/index.js              registry of the device blueprints + dispatch helpers
-src/devices/<type>.js             one device type per file (buildDevice, onPoll, onSetValue...)
-src/scenes.js                     scene action handlers (manifest `scene_actions`)
-src/widgets.js                    dashboard widget handlers (manifest `widgets`)
+src/app.js                        the integration: read timer, onPoll fallback, states, events, handlers
+src/uisp/client.js                UISP NMS API v2.1: version, snapshot (3 requests), restart
+src/uisp/http.js                  node:https transport (self-signed certificate on option), never logs
+src/uisp/model.js                 UISP answers reduced to Equipment / Outage, site filter
+src/uisp/errors.js                error kinds (auth, forbidden, not_uisp, not_found, refused)
+src/devices.js                    Gladys devices: one per UISP device + the summary; feature values
+src/events.js                     scene triggers device_offline / device_back_online
+src/widgets.js                    the "network" widget
+src/commands.js                   restart_device (ActionFailure: red message)
+src/i18n.js                       every text in en/fr/de/es
 src/config.js                     DEFAULT_CONFIG (mirrors the manifest defaults) + normalization
-src/weather.js                    example driver (Open-Meteo)
-gladys-assistant-integration.json manifest: name, config_schema, actions, image...
-docs/en.md, docs/fr.md            user documentation, re-hosted by Gladys (mandatory)
-test/                             node --test, against the SDK's fake Gladys (integration-sdk/testing)
-.github/scripts/release.mjs       release helpers (manifest bump, changelog), tested in test/
+gladys-assistant-integration.json manifest
+docs/{en,fr,de,es}.md             user documentation, re-hosted by Gladys
+test/                             node --test, SDK fake Gladys + fake UISP (test/helpers)
 ```
 
 ## Rules
@@ -259,3 +263,28 @@ long, et sur un « Sie »/« Ihr… » de politesse en allemand. Le store exige 
 - Docs `en`, `fr`, `de`, `es` avec les mêmes sections.
 - Chauffe, ouverture, sécurité : ne rien rendre pilotable « comme un thermostat » ou par un assistant
   vocal quand une erreur serait dangereuse (leçon d'OctoPrint).
+
+## UISP (API NMS v2.1)
+
+- Base `<origin>/nms/api/v2.1`, header `x-auth-token`. `GET /nms/version` answers **without** a token:
+  the connection test also reads `/sites` to check the token. 401 = token refused, 403 = token without
+  write access (restart), 404 with a JSON `statusCode` = unknown device; any non-JSON answer means the
+  address is not UISP.
+- One read = `GET /sites`, `GET /devices?withInterfaces=true`,
+  `GET /outages?count=100&page=1&inProgress=true` (`count` and `page` are required; `inProgress` must be
+  `true`/`false`, else 400). Restart: `POST /devices/{id}/restart`.
+- Shapes: the Joi schemas inside UISP 3.1.73 (`/home/app/unms/api.js`: `DeviceStatusOverview`,
+  `InterfaceStatistics`, `Outage`), since a UISP without hardware lists no device. `overview.status`
+  is `active` when online (`disconnected`, `inactive`, `unauthorized`... otherwise); CPU and RAM in %,
+  `uptime` in s, `signal` in dBm, interface `rxrate`/`txrate` in bit/s. `identification.wanInterfaceId`
+  names the WAN interface (throughput); else the `wlan` interface; else no throughput feature.
+- Devices not `authorized` (waiting for adoption) are left out: no site, no data.
+- Device key: the MAC (12 hex), else the UUID without dashes. Summary: `server:uisp`.
+- Real tests (12/2026): image `nico640/docker-unms` (2.5 GB), setup by
+  `POST /nms/api/v2.1/nms/setup` with `hostname`, `useLetsEncrypt: false`, `eulaConfirmed: true`,
+  `smtp: { type: "nosmtp" }` (without it: HTTP 500) and `user: { username, password, email, timezone,
+country }`; then `POST /user/login` (token in the `x-auth-token` response header) and
+  `POST /token` (`{ name }`) for a permanent API token. The swagger UI needs a browser session.
+- Signal in dBm: Gladys has no dBm unit; `signal/integer` with min -120, max 0 and "(dBm)" in the name.
+- Overlap: `LM1LC3N7/gladys-airos` talks to one airMAX radio directly; this one stays at the controller
+  level (no per-radio link details), and the docs say so.
