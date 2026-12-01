@@ -58,6 +58,9 @@ export function createApp({
   let statusKey = null;
   let discoveredFingerprint = null;
   let widgetFingerprint = null;
+  // Optional features once published: they stay in the structure (no "Update"
+  // offered in Discovery because UISP missed a temperature for one read).
+  const sticky = new Set();
   // Device key -> when this container saw it go offline (logs, back-online event).
   const offline = new Map();
 
@@ -117,7 +120,13 @@ export function createApp({
 
   async function publishDiscovered({ force = false } = {}) {
     if (!snapshot) return;
-    const devices = buildDiscoveredDevices(gladys, snapshot, config);
+    for (const device of gladys.devices ?? []) {
+      for (const feature of device.features ?? []) sticky.add(feature.external_id);
+    }
+    const devices = buildDiscoveredDevices(gladys, snapshot, config, sticky);
+    for (const device of devices) {
+      for (const feature of device.features) sticky.add(feature.external_id);
+    }
     const fingerprint = JSON.stringify(devices);
     if (!force && fingerprint === discoveredFingerprint) return;
     try {
@@ -208,7 +217,7 @@ export function createApp({
       lastError = withReason(TEXT.unreachable, err);
       issues.fail('uisp', `UISP unreachable: ${pick(reasonOf(err), 'en')}`);
       logger.debug(`Read failed: ${err.message}`);
-      await setStatus(`error:${err.kind ?? err.name}`, false, lastError);
+      await setStatus(`error:${JSON.stringify(lastError)}`, false, lastError);
       refreshWidget();
       return;
     }

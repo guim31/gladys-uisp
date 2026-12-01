@@ -108,6 +108,11 @@ export async function startFakeUisp({ state = createUispState() } = {}) {
           return;
         }
         state.restarted.push(id);
+        if (state.emptyCommandAnswer) {
+          res.writeHead(204);
+          res.end();
+          return;
+        }
         send(res, 200, { result: true, message: 'Device restarted' });
       } else {
         send(res, 404, { statusCode: 404, error: 'Not Found', message: 'Not Found' });

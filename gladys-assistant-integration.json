@@ -284,7 +284,7 @@
         "de": "UISP-Gerät neu starten",
         "es": "Reiniciar un equipo UISP"
       },
-      "timeout_seconds": 30,
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",
@@ -468,7 +468,7 @@
         "de": "Braucht „Neustarts erlauben“ in der Konfiguration",
         "es": "Requiere «Permitir los reinicios» en la configuración"
       },
-      "timeout_seconds": 30,
+      "timeout_seconds": 60,
       "fields": [
         {
           "key": "device",

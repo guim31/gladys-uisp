@@ -49,8 +49,16 @@ export function createUispClient(config, { send = requestJson } = {}) {
         status,
       });
     }
+    if (status >= 500 && json === undefined) {
+      // UISP restarting or updating behind its proxy: unreachable for now.
+      throw new UispApiError(`HTTP ${status}`, { status });
+    }
+    if (status >= 200 && status < 300 && json === undefined && method !== 'GET') {
+      // A command UISP accepted without a body.
+      return null;
+    }
     if (json === undefined || (status === 404 && typeof json?.statusCode !== 'number')) {
-      // A web page, a proxy error, nothing at all: not the UISP API.
+      // A web page, nothing at all: not the UISP API.
       throw new UispApiError(`not the UISP API (HTTP ${status})`, {
         kind: ERROR_KINDS.NOT_UISP,
         status,

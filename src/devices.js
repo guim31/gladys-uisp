@@ -85,8 +85,10 @@ const names = (config) => NAMES[config.language] ?? NAMES.en;
  * @param {object} gladys GladysIntegration
  * @param {import('./uisp/model.js').Equipment} equipment
  * @param {object} config normalized config
+ * @param {Set<string>} [sticky] feature external ids published once: they stay,
+ *   so a value UISP misses for a while never changes the structure
  */
-export function buildEquipmentDevice(gladys, equipment, config) {
+export function buildEquipmentDevice(gladys, equipment, config, sticky = new Set()) {
   const ids = gladys.externalIds(DEVICE, equipment.key);
   const n = names(config);
   const features = [
@@ -108,7 +110,7 @@ export function buildEquipmentDevice(gladys, equipment, config) {
       { unit: DEVICE_FEATURE_UNITS.HOURS, max: 1000000 },
     ),
   ];
-  if (equipment.temperature !== null) {
+  if (equipment.temperature !== null || sticky.has(ids.feature(FEATURE.TEMPERATURE))) {
     features.push(
       sensor(
         ids.feature(FEATURE.TEMPERATURE),
@@ -131,7 +133,7 @@ export function buildEquipmentDevice(gladys, equipment, config) {
       ),
     );
   }
-  if (equipment.traffic) {
+  if (equipment.traffic || sticky.has(ids.feature(FEATURE.RX))) {
     features.push(rate(ids.feature(FEATURE.RX), n.rx), rate(ids.feature(FEATURE.TX), n.tx));
   }
   features.push(
@@ -203,11 +205,12 @@ export function parseDeviceId(gladys, externalId) {
  * @param {object} gladys
  * @param {import('./uisp/model.js').Snapshot} snapshot
  * @param {object} config
+ * @param {Set<string>} [sticky] see buildEquipmentDevice
  */
-export function buildDiscoveredDevices(gladys, snapshot, config) {
+export function buildDiscoveredDevices(gladys, snapshot, config, sticky = new Set()) {
   return [
     buildServerDevice(gladys, config),
-    ...snapshot.devices.map((equipment) => buildEquipmentDevice(gladys, equipment, config)),
+    ...snapshot.devices.map((equipment) => buildEquipmentDevice(gladys, equipment, config, sticky)),
   ];
 }
 

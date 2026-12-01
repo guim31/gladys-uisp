@@ -107,6 +107,12 @@ test('the errors are sorted by what the user can do', async () => {
     await assert.rejects(clientFor(uisp).snapshot(), { kind: ERROR_KINDS.NOT_UISP });
     uisp.state.htmlStatus = 404;
     await assert.rejects(clientFor(uisp).version(), { kind: ERROR_KINDS.NOT_UISP });
+    uisp.state.htmlStatus = 503;
+    await assert.rejects(clientFor(uisp).snapshot(), { kind: ERROR_KINDS.REFUSED, status: 503 });
+    // A command accepted without a body is a success.
+    uisp.state.htmlStatus = null;
+    uisp.state.emptyCommandAnswer = true;
+    assert.equal(await clientFor(uisp).restart('0b2c1a52-0000-4000-8000-000000000001'), undefined);
   } finally {
     await uisp.close();
   }

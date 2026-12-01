@@ -164,7 +164,6 @@ test('scene events: offline and back online on transitions only, with the durati
           device: `${SEL}:device:fcecda000003`,
           device_name: 'Barn link',
           model: 'LiteBeam 5AC Gen2',
-          role: 'station',
           site: 'Barn',
           mac: 'FC:EC:DA:00:00:03',
         },
@@ -269,9 +268,16 @@ test('the status says why, in the four languages, and recovers', async () => {
     assert.match(status.message.fr, /UISP injoignable : jeton d'API refusé/);
     await world.gladys.fake.configUpdated({ ...world.config, api_token: API_TOKEN });
     assert.equal(world.gladys.fake.connectionStatus.connected, true);
-    world.uisp.state.htmlStatus = 502;
+    world.uisp.state.htmlStatus = 200;
     await world.app.readNow();
     assert.match(world.gladys.fake.connectionStatus.message.en, /does not answer like a UISP/);
+    // UISP restarting behind its proxy: unreachable, and the message follows the reason.
+    world.uisp.state.htmlStatus = 502;
+    await world.app.readNow();
+    assert.match(world.gladys.fake.connectionStatus.message.en, /unexpected answer \(HTTP 502\)/);
+    world.uisp.state.htmlStatus = 503;
+    await world.app.readNow();
+    assert.match(world.gladys.fake.connectionStatus.message.en, /HTTP 503/);
   } finally {
     await world.close();
   }
@@ -343,6 +349,24 @@ test('quiet logs: a normal cycle writes nothing in info, a failure once, never t
     await world.app.readNow();
     assert.ok(world.logger.at('info').some((l) => l.text === 'UISP reachable again'));
     assert.ok(!world.logger.lines.some((l) => l.text.includes(API_TOKEN)));
+  } finally {
+    await world.close();
+  }
+});
+
+test('an optional feature once published stays: no structure change when UISP misses it', async () => {
+  const world = await createWorld();
+  try {
+    const router = () => world.gladys.fake.discoveredDevices.find((d) => d.external_id === ROUTER);
+    const before = router().features.map((f) => f.external_id);
+    const raw = world.uisp.state.devices[0];
+    raw.overview.temperature = null;
+    raw.identification.wanInterfaceId = null;
+    await world.gladys.fake.scanRequest();
+    assert.deepEqual(
+      router().features.map((f) => f.external_id),
+      before,
+    );
   } finally {
     await world.close();
   }

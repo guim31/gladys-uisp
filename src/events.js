@@ -23,7 +23,6 @@ const data = (gladys, device) => ({
   device: gladys.externalIds(DEVICE, device.key).device,
   device_name: device.name,
   model: device.model,
-  role: device.role,
   site: device.siteName,
   mac: macDisplay(device.key),
 });
